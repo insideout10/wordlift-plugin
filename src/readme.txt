@@ -6,7 +6,7 @@ Tags: SEO, structured data, ai, linked data, semantic web
 Requires at least: 5.3
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.54.18
+Stable tag: 3.54.19
 License: GPLv2 or later
 
 Search engines are looking for meaning, not keywords. WordLift tells Google how your content relates to your brand, products, and stakeholders.
@@ -146,6 +146,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. The WordLift Dashboard. Your [knowledge graph](http://docs.wordlift.io/en/latest/key-concepts.html#knowledge-graph) at a glance.
 
 == Changelog ==
+
+= 3.54.19 (2026-12-08) =
+* Fix: Stop loading AngularJS on front-end pages that render post content, closing a Contributor+ stored XSS via AngularJS auto-bootstrap.
+* Chore: Remove unused bundled AngularJS runtime and widget files.
 
 = 3.54.18 (2026-10-19) =
 * Fix: Tighten permission checks in several AJAX and REST handlers.
