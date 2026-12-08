@@ -48,13 +48,6 @@ module.exports = function(grunt) {
     SOURCE_DIR + "coffee/ui/geomap.coffee"
   ];
 
-  // wordlift-faceted-entity-search-widget.js
-  config[SOURCE_DIR + "js/wordlift-faceted-entity-search-widget.js"] = [
-    SOURCE_DIR + "coffee/ui/carousel.coffee",
-    SOURCE_DIR + "coffee/utils/app.utils.directives.coffee",
-    SOURCE_DIR + "coffee/faceted-entity-search-widget/app.coffee"
-  ];
-
   grunt.initConfig({
     pkg: grunt.file.readJSON("package.json"),
     /* Clean the build dir */
@@ -62,7 +55,6 @@ module.exports = function(grunt) {
       all: [
         BUILD_DIR,
         SOURCE_DIR + "{js,css}/wordlift.*",
-        SOURCE_DIR + "{js,css}/wordlift-faceted-entity-search-widget.*",
         SOURCE_DIR + "{js,css}/wordlift-reloaded.*",
         SOURCE_DIR + "{js,css}/wordlift-ui.*",
         SOURCE_DIR + "css/wordlift-font-awesome.*"
@@ -116,8 +108,7 @@ module.exports = function(grunt) {
         ext: ".min.js",
         src: [
           "js/wordlift-reloaded.js",
-          "js/wordlift-ui.js",
-          "js/wordlift-faceted-entity-search-widget.js"
+          "js/wordlift-ui.js"
         ]
       }
     },
@@ -132,7 +123,6 @@ module.exports = function(grunt) {
           "wordlift.less",
           "wordlift-ui.less",
           "wordlift-reloaded.less",
-          "wordlift-faceted-entity-search-widget.less",
           "wordlift-font-awesome.less",
           "wordlift-amp-custom.less"
         ]
