@@ -26107,9 +26107,7 @@ var minlengthDirective = function() {
 
   publishExternalAPI(angular);
 
-  jqLite(document).ready(function() {
-    angularInit(document, bootstrap);
-  });
+  // Auto-bootstrap removed (WOR-1710): the editor bootstraps manually on #wordlift-edit-post-wrapper.
 
 })(window, document);
 
