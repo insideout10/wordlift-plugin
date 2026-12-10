@@ -5,3 +5,5 @@
 .bower.json
 .distignore
 scoper.inc.php
+/coffee/
+/less/
