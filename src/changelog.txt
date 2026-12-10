@@ -1,4 +1,7 @@
 
+= 3.54.20 (2026-12-10) =
+* Chore: Remove leftover AngularJS files and the Grunt-only sources from the wordpress.org package.
+
 = 3.54.19 (2026-12-08) =
 * Fix: Stop loading AngularJS on front-end pages that render post content, closing a Contributor+ stored XSS via AngularJS auto-bootstrap.
 * Chore: Remove unused bundled AngularJS runtime and widget files.
