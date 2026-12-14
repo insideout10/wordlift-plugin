@@ -99,10 +99,6 @@ export class Blocks {
   }
 
   static create(blocks, dispatch) {
-    return new this(
-      collectBlocks(blocks, block => "core/paragraph" === block.name || "core/freeform" === block.name
-          || "core/list" === block.name || "core/table" === block.name),
-      dispatch
-    );
+    return new this(collectBlocks(blocks, block => BlockFactory.isSupported(block)), dispatch);
   }
 }
