@@ -1,15 +1,17 @@
 import {AbstractBlock} from "./abstract-block";
 
 /**
- * Text block represents the core/paragraph and also the core/freeform block
- * in the gutenberg editor.
+ * Text block represents the blocks that keep their HTML in `attributes.content`, see `TEXT_BLOCK_NAMES` in
+ * block-factory.js.
  */
 
 export default class TextBlock extends AbstractBlock {
 
     constructor(block, dispatch, start) {
         super(block, dispatch, start);
-        this._content = block.attributes.content;
+        // core/freeform (and tadv/classic-paragraph, which reuses its attributes) has no default content: a newly
+        // inserted, empty block has `content === undefined`.
+        this._content = block.attributes.content || "";
     }
 
     apply() {
