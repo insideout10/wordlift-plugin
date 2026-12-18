@@ -1,4 +1,7 @@
 
+= 3.54.21 (2026-12-18) =
+* Chore: Remove unused AngularJS files and the Grunt-only sources from the wordpress.org package.
+
 = 3.54.20 (2026-12-17) =
 * Fix: Analyze content in the Classic Paragraph block from Advanced Editor Tools, so entities appear in Content classification.
 * Fix: Empty Classic blocks no longer break analysis and entity toggling.
