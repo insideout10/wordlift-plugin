@@ -69,8 +69,34 @@ class Wordlift_Related_Entities_Cloud_Shortcode extends Wordlift_Shortcode {
 		 * same class as the core tagcloud widget, to easily inherit its styling.
 		 */
 
+		// Never pass user input straight to wp_generate_tag_cloud(): it accepts callbacks
+		// (e.g. topic_count_scale_callback). Allow only plain options, with safe values.
+		$atts = shortcode_atts(
+			array(
+				'smallest' => 8,
+				'largest'  => 22,
+				'unit'     => 'pt',
+				'number'   => 0,
+				'format'   => 'flat',
+				'orderby'  => 'name',
+				'order'    => 'ASC',
+			),
+			$atts,
+			self::SHORTCODE
+		);
+
+		$args = array(
+			'smallest' => (float) $atts['smallest'],
+			'largest'  => (float) $atts['largest'],
+			'unit'     => in_array( $atts['unit'], array( 'pt', 'px', 'em', 'rem', '%' ), true ) ? $atts['unit'] : 'pt',
+			'number'   => (int) $atts['number'],
+			'format'   => 'list' === $atts['format'] ? 'list' : 'flat',
+			'orderby'  => $atts['orderby'],
+			'order'    => $atts['order'],
+		);
+
 		return '<div class="tagcloud wl-related-entities-cloud">' .
-				wp_generate_tag_cloud( $tags, $atts ) .
+				wp_generate_tag_cloud( $tags, $args ) .
 				'</div>';
 	}
 
