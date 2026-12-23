@@ -129,4 +129,47 @@ class Wordlift_Related_Entities_Cloud_Shortcode_Test extends Wordlift_Unit_Test_
 		$this->assertNotEquals( '', $output );
 	}
 
+	/**
+	 * Calls received by {@see record_call}.
+	 *
+	 * @var array
+	 */
+	public static $calls = array();
+
+	public static function record_call() {
+		self::$calls[] = func_get_args();
+
+		return 1;
+	}
+
+	/**
+	 * Test that shortcode attributes can't set tag cloud callbacks or unsafe options.
+	 */
+	public function test_shortcode_ignores_unsafe_attributes() {
+		$post_id   = wl_create_post( '', 'post1', 'A post linked to an entity', 'publish', 'post' );
+		$entity_id = wl_create_post( '', 'entity1', 'An Entity', 'publish', 'entity' );
+		wl_core_add_relation_instance( $post_id, WL_WHAT_RELATION, $entity_id );
+
+		$this->go_to( '?p=' . $post_id );
+
+		// Callbacks are ignored.
+		self::$calls = array();
+		$callback    = __CLASS__ . '::record_call';
+		$output      = do_shortcode( "[wl_cloud topic_count_scale_callback=$callback topic_count_text_callback=$callback]" );
+		$this->assertEmpty( self::$calls );
+		$this->assertStringContainsString( 'An Entity', $output );
+
+		// The separator is ignored (the shortcode parser decodes \x3c to <).
+		$output = do_shortcode( '[wl_cloud separator=\x3cb\x3ex\x3c/b\x3e]' );
+		$this->assertStringNotContainsString( '<b>', $output );
+
+		// Invalid numbers don't break rendering.
+		$output = do_shortcode( '[wl_cloud number=abc smallest=abc largest=abc]' );
+		$this->assertStringContainsString( 'An Entity', $output );
+
+		// Plain options still work.
+		$output = do_shortcode( '[wl_cloud unit=px]' );
+		$this->assertStringContainsString( 'px;', $output );
+	}
+
 }
