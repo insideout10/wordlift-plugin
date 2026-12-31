@@ -138,7 +138,7 @@
     "grunt-karma": "^2",
     "grunt-legacy-util": "^1",
     "grunt-postcss": "^0",
-    "html-webpack-plugin": "2.29.0",
+    "html-webpack-plugin": "5.6.8",
     "husky": "^8.0.2",
     "jasmine-core": "^2",
     "jest": "20.0.4",
